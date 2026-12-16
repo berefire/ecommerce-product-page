@@ -1,17 +1,8 @@
-import { PRODUCT, MIN_QUANTITY, MAX_QUANTITY } from "@js/shared";
-
-function sanitizeQuantity(value) {
-    const number = Number(value);
-
-    if (!Number.isFinite(number)) return 0;
-
-    const whole = Math.trunc(number);
-    return Math.min(whole, MAX_QUANTITY);
-}
+import { PRODUCT, MIN_QUANTITY } from "@js/shared";
 
 export function createAddToCartController({ quantityController, cartController}) {
     function addToCart(){
-        const quantity =  sanitizeQuantity(quantityController.getValue());
+        const quantity =  quantityController.getValue();
 
         if (quantity < MIN_QUANTITY) {
             return;
