@@ -7,13 +7,13 @@ export function createGalleryController({
 }) {
   let currentIndex = 0;
 
-  function render() {
+  function render({ announce = true } = {}) {
     const image = PRODUCT_IMAGES[currentIndex];
 
     imageElement.src = image.full;
     imageElement.alt = image.alt;
 
-    if (announcerElement) {
+    if (announcerElement && announce) {
       announcerElement.textContent = `Image ${currentIndex + 1} of ${PRODUCT_IMAGES.length}`;
     }
 
@@ -26,14 +26,14 @@ export function createGalleryController({
     }
   }
 
-  function showImage(index) {
+  function showImage(index, { announce = true } = {}) {
     if (index < 0 || index >= PRODUCT_IMAGES.length) {
       return;
     }
 
     currentIndex = index;
 
-    render();
+    render({ announce });
   }
 
   function showNextImage() {
@@ -53,7 +53,7 @@ export function createGalleryController({
     return currentIndex;
   }
 
-  render();
+  render({ announce: false });
 
   return {
     showImage,
