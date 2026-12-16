@@ -1,19 +1,17 @@
 import { addSafeEventListener, onDesktopChange } from "@js/shared";
 
 export function bindLightboxEvents({
-    triggerButton,
-    closeButton,
-    lightbox,
-    lightboxController,
+  triggerButton,
+  closeButton,
+  lightbox,
+  lightboxController,
 }) {
-    addSafeEventListener(triggerButton, "click", lightboxController.openLightbox, "Lightbox Trigger Button");
+  addSafeEventListener(triggerButton, "click", lightboxController.openLightbox, "Lightbox Trigger Button");
 
-    addSafeEventListener(closeButton, "click", lightboxController.closeLightbox, "Lightbox Close Button");
+  addSafeEventListener(closeButton, "click", lightboxController.closeLightbox, "Lightbox Close Button");
 
-    onDesktopChange(lightboxController.handleViewportChange);
+  // Runs after every close: button, Escape, or viewport change
+  addSafeEventListener(lightbox, "close", lightboxController.handleClose, "Lightbox Close Event");
 
-    addSafeEventListener(lightbox, "cancel", (event) => {
-        event.preventDefault();
-        lightboxController.closeLightbox();
-    }, "Lightbox Cancel Escape",);
+  onDesktopChange(lightboxController.handleViewportChange);
 }
