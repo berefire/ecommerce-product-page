@@ -1,4 +1,4 @@
-import { PRODUCT_IMAGES, MIN_QUANTITY, MAX_QUANTITY } from "@js/shared";
+import { PRODUCT, MIN_QUANTITY, MAX_QUANTITY } from "@js/shared";
 
 function sanitizeQuantity(value) {
     const number = Number(value);
@@ -18,10 +18,11 @@ export function createAddToCartController({ quantityController, cartController})
         }
 
         cartController.addItem({
-            name: "Fall Limited Edition Sneakers",
-            price: 125,
+            id: PRODUCT.id,
+            name: PRODUCT.name,
+            price: PRODUCT.price,
             quantity: quantity,
-            image: PRODUCT_IMAGES[0].thumbnail,
+            image: PRODUCT.images[0].thumbnail,
         });
 
         quantityController.reset();
