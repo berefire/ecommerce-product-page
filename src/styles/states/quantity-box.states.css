@@ -6,5 +6,12 @@
     .quantity-button:focus-visible {
         outline: 0.187em solid currentColor;
         outline-offset: 0.25em;
+        border-radius: 0.625rem;
+    }
+
+    .quantity-input:focus-visible {
+        outline: 0.187em solid var(--bg-quantity-input-focus);
+        outline-offset: 0.187em;
+        border-radius: 0.625rem;
     }
 }

@@ -53,9 +53,7 @@
   }
 
   input {
-    cursor: pointer;
     border: 0.125em solid transparent;
-    outline: none;
     transition: border-color 0.2s ease;
   }
 
