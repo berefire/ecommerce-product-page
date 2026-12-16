@@ -23,35 +23,11 @@ export function bindCartEvents({
   );
 
   addSafeEventListener(
-    deleteButton,
-    "click",
-    cartController.clearCart,
-    "Delete Cart Item Button",
-  );
-
-  addSafeEventListener(
-    checkoutButton,
-    "click",
-    () => {
-      cartController.clearCart();
-      cartController.closeCart();
-    },
-    "Checkout Button",
-  );
-
-  // Escape
-
-  addSafeEventListener(
     cartDialog,
-    "keydown",
-    (event) => {
-      if (event.key === "Escape") {
-        cartController.closeCart();
-      }
-    },
-    "Cart Escape Key",
+    "close",
+    cartController.handleClose,
+    "Cart Close Event",
   );
-  // Click outside from dialog
 
   addSafeEventListener(
     cartDialog,
@@ -61,6 +37,20 @@ export function bindCartEvents({
         cartController.closeCart();
       }
     },
-    "Cart Dialog Backdrop",
+    "Cart Backdrop Click",
+  );
+
+  addSafeEventListener(
+    deleteButton,
+    "click",
+    cartController.clearCart,
+    "Delete Cart Item Button",
+  );
+
+  addSafeEventListener(
+    checkoutButton,
+    "click",
+    cartController.checkout,
+    "Checkout Button",
   );
 }

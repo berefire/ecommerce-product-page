@@ -23,7 +23,7 @@ export function createCartController({
   function clearCart() {
     const removedName = item?.name;
     item = null;
-    
+
     cartView.render(null);
 
     if (removedName) {
@@ -46,23 +46,30 @@ export function createCartController({
 
     if (cartDialog.open) return;
 
-    cartDialog.show();
+    cartDialog.showModal();
     cartButton.setAttribute("aria-expanded", "true");
     cartCloseButton.focus();
   }
 
   function closeCart() {
-    if (!cartDialog.open) return;
-
-    const focusWasInside = cartDialog.contains(document.activeElement);
-
-    cartDialog.close();
-    cartButton.setAttribute("aria-expanded", "false");
-
-    if (focusWasInside) {
-      cartButton.focus();
+    if (cartDialog.open) {
+      cartDialog.close();
     }
   }
+
+  function handleClose() {
+  cartButton.setAttribute("aria-expanded", "false");
+  cartButton.focus();
+}
+
+function checkout() {
+  if (!item) return;
+
+  item = null;
+  cartView.render(null);
+  cartView.announce("Thank you! Your order has been placed.");
+  closeCart();
+}
 
   return {
     addItem,
@@ -70,5 +77,7 @@ export function createCartController({
     getItem,
     openCart,
     closeCart,
+    handleClose,
+    checkout,
   };
 }
