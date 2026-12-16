@@ -39,6 +39,7 @@ export const REQUIRED_ELEMENTS = [
 
     // Add To Cart
     "addToCartButton",
+    "cartAnnouncer",
 
     // Cart
     "cartButton",

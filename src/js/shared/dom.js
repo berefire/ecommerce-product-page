@@ -37,6 +37,7 @@ const SELECTORS = {
 
     // Add To Cart
     addToCartButton: '.add-to-cart-button',
+    cartAnnouncer: '#cart-announcer',
 
     // Cart
     cartButton: '.cart-button',

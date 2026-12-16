@@ -17,6 +17,7 @@ export function initializeCart() {
             totalElement: DOM.cartProductTotal,
             checkoutButton: DOM.cartCheckoutButton,
             cartButton: DOM.cartButton,
+            announcerElement: DOM.cartAnnouncer,
         });
 
     const cartController =

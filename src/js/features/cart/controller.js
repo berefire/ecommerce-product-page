@@ -14,11 +14,23 @@ export function createCartController({
     }
 
     cartView.render(item);
+    cartView.announce(
+      `Added ${cartView.pluralizeItems(product.quantity)} of ${product.name} to the cart. ` +
+        `Cart total: ${cartView.pluralizeItems(item.quantity)}.`,
+    );
   }
 
   function clearCart() {
+    const removedName = item?.name;
     item = null;
+    
     cartView.render(null);
+
+    if (removedName) {
+      cartView.announce(
+        `Removed ${removedName} from the cart. Your cart is empty.`,
+      );
+    }
 
     if (cartDialog.open) {
       cartCloseButton.focus();
