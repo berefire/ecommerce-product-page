@@ -36,6 +36,7 @@ export const REQUIRED_ELEMENTS = [
     "quantityInput",
     "quantityIncreaseButton",
     "quantityDecreaseButton",
+    "quantityAnnouncer",
 
     // Add To Cart
     "addToCartButton",

@@ -6,6 +6,7 @@ import { bindQuantityEvents } from "./events.js";
 export function initializeQuantityBox() {
     const quantityController = createQuantityBoxController({
             inputElement: DOM.quantityInput,
+            announcerElement: DOM.quantityAnnouncer,
         });
 
     bindQuantityEvents({
@@ -14,6 +15,8 @@ export function initializeQuantityBox() {
 
         decreaseButton:
             DOM.quantityDecreaseButton,
+
+        inputElement: DOM.quantityInput,
 
         quantityController,
     });

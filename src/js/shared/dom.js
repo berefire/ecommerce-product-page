@@ -34,6 +34,7 @@ const SELECTORS = {
     quantityInput: '#quantity',
     quantityIncreaseButton: '.quantity-button--increase',
     quantityDecreaseButton: '.quantity-button--decrease',
+    quantityAnnouncer: '#quantity-announcer',
 
     // Add To Cart
     addToCartButton: '.add-to-cart-button',
@@ -131,9 +132,11 @@ function initDOMElements(){
         quantityInput: document.querySelector(SELECTORS.quantityInput),
         quantityIncreaseButton: document.querySelector(SELECTORS.quantityIncreaseButton),
         quantityDecreaseButton: document.querySelector(SELECTORS.quantityDecreaseButton),
+        quantityAnnouncer: document.querySelector(SELECTORS.quantityAnnouncer),
 
         // Add To Cart
         addToCartButton: document.querySelector(SELECTORS.addToCartButton),
+        cartAnnouncer: document.querySelector(SELECTORS.cartAnnouncer),
 
         // Cart
         cartButton: document.querySelector(SELECTORS.cartButton),

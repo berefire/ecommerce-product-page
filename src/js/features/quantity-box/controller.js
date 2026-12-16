@@ -1,23 +1,30 @@
-import { MAX_QUANTITY } from "@js/shared";
+import { sanitizeQuantity } from "@js/shared";
 
 export function createQuantityBoxController({
     inputElement,
+    announcerElement,
 }) {
     function getValue() {
-        return Number(inputElement.value) || 0;
+        return sanitizeQuantity(inputElement.value);
     }
 
-    function setValue(value){
-        const safeValue = Math.min(Math.max(0, value), MAX_QUANTITY);
+    function setValue(value) {
+        const safeValue = sanitizeQuantity(value);
         inputElement.value = safeValue;
+    }
+
+    function normalize() {
+        setValue(getValue());
     }
 
     function increase(){
         setValue(getValue() + 1);
+        announcerElement.textContent = `Quantity: ${getValue()}`;
     }
 
     function decrease(){
         setValue(getValue() - 1);
+        announcerElement.textContent = `Quantity: ${getValue()}`;
     }
 
     function reset(){
@@ -30,5 +37,6 @@ export function createQuantityBoxController({
         increase,
         decrease,
         reset,
+        normalize,
     };
 }
