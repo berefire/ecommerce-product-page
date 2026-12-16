@@ -1,67 +1,66 @@
 import { addSafeEventListener } from "@js/shared";
 
 export function bindCartEvents({
-    cartButton,
-    closeButton,
-    deleteButton,
-    checkoutButton,
-    cartDialog,
-    cartController,
+  cartButton,
+  closeButton,
+  deleteButton,
+  checkoutButton,
+  cartDialog,
+  cartController,
 }) {
-    addSafeEventListener(
-        cartButton,
-        "click",
-        cartController.openCart,
-        "Cart Button",
-    );
+  addSafeEventListener(
+    cartButton,
+    "click",
+    cartController.openCart,
+    "Cart Button",
+  );
 
-    addSafeEventListener(
-        closeButton,
-        "click",
-        cartController.closeCart,
-        "Cart Close Button",
-    );
+  addSafeEventListener(
+    closeButton,
+    "click",
+    cartController.closeCart,
+    "Cart Close Button",
+  );
 
-    addSafeEventListener(
-        deleteButton,
-        "click",
-        cartController.clearCart,
-        "Delete Cart Item Button",
-    );
+  addSafeEventListener(
+    deleteButton,
+    "click",
+    cartController.clearCart,
+    "Delete Cart Item Button",
+  );
 
-    addSafeEventListener(
-        checkoutButton,
-        "click",
-        () => {
-            cartController.clearCart();
-            cartController.closeCart();
-        },
-        "Checkout Button",
-    );
+  addSafeEventListener(
+    checkoutButton,
+    "click",
+    () => {
+      cartController.clearCart();
+      cartController.closeCart();
+    },
+    "Checkout Button",
+  );
 
-    // Escape
+  // Escape
 
-    addSafeEventListener(
-        cartDialog,
-        "cancel",
-        (event) => {
-            event.preventDefault();
+  addSafeEventListener(
+    cartDialog,
+    "keydown",
+    (event) => {
+      if (event.key === "Escape") {
+        cartController.closeCart();
+      }
+    },
+    "Cart Escape Key",
+  );
+  // Click outside from dialog
 
-            cartController.closeCart();
-        },
-        "Cart Dialog Escape",
-    );
-
-    // Click outside from dialog
-
-    addSafeEventListener(
-        cartDialog,
-        "click",
-        (event) => {
-            if (event.target === cartDialog) {
-                cartController.closeCart();
-            }
-        },
-        "Cart Dialog Backdrop",
-    );
+  addSafeEventListener(
+    cartDialog,
+    "click",
+    (event) => {
+      if (event.target === cartDialog) {
+        cartController.closeCart();
+      }
+    },
+    "Cart Dialog Backdrop",
+  );
 }
