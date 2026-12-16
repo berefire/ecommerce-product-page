@@ -1,4 +1,9 @@
-export function createCartController({ cartView, cartDialog, cartButton }) {
+export function createCartController({
+  cartView,
+  cartDialog,
+  cartButton,
+  cartCloseButton,
+}) {
   let item = null;
 
   function addItem(product) {
@@ -14,6 +19,10 @@ export function createCartController({ cartView, cartDialog, cartButton }) {
   function clearCart() {
     item = null;
     cartView.render(null);
+
+    if (cartDialog.open) {
+      cartCloseButton.focus();
+    }
   }
 
   function getItem() {
@@ -23,19 +32,24 @@ export function createCartController({ cartView, cartDialog, cartButton }) {
   function openCart() {
     cartView.render(item);
 
-    if (!cartDialog.open) {
-      cartDialog.show();
-      cartButton.setAttribute("aria-expanded", "true");
-    }
+    if (cartDialog.open) return;
+
+    cartDialog.show();
+    cartButton.setAttribute("aria-expanded", "true");
+    cartCloseButton.focus();
   }
 
   function closeCart() {
-    if (!cartDialog.open) {
-      return;
-    }
+    if (!cartDialog.open) return;
+
+    const focusWasInside = cartDialog.contains(document.activeElement);
 
     cartDialog.close();
     cartButton.setAttribute("aria-expanded", "false");
+
+    if (focusWasInside) {
+      cartButton.focus();
+    }
   }
 
   return {

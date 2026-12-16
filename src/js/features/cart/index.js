@@ -24,6 +24,7 @@ export function initializeCart() {
             cartView,
             cartDialog: DOM.cartDialog,
             cartButton: DOM.cartButton,
+            cartCloseButton: DOM.cartCloseButton,
         });
 
     bindCartEvents({

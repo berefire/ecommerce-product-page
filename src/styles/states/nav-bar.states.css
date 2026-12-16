@@ -14,10 +14,16 @@
 
   .mobile-nav-button:focus-visible,
   .site-logo:focus-visible,
-  .cart-button:focus-visible,
   .mobile-nav-list a:focus-visible {
     outline: 0.187em solid currentColor;
     outline-offset: 0.25em;
+    border-radius: 0.625rem;
+  }
+
+  .cart-button:focus-visible {
+    outline: 0.187em solid currentColor;
+    outline-offset: 1em;
+    border-radius: 0.625rem;
   }
 
   .cart-button[data-has-items="true"] {
@@ -39,6 +45,7 @@
     .desktop-nav a:focus-visible {
       outline: 0.187em solid currentColor;
       outline-offset: 0.25em;
+      border-radius: 0.625rem;
     }
   }
 }
